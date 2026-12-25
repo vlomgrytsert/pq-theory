@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Schwartz-Zippel challenge exact frontier: vanishing probability at most degree over field size, sharp",
+  "claim": "Selected theorem Contribution.result (Summit T5, Reed-Solomon proximity / mutual correlated agreement challenge sampling), stated over the pinned VCVio uniform sampler $ᵗ and MvPolynomial.eval/totalDegree, with no candidate-owned definitions in the root statement. For a finite field F of size q: (1) every nonzero multivariate polynomial f over any finite variable type vanishes at a uniform challenge with probability at most totalDegree f / q, the exact Schwartz-Zippel soundness price of one MCA/FRI challenge; (2) the price is sharp at every degree d at most q: some nonzero univariate polynomial of total degree exactly d vanishes with probability exactly d / q, so no smaller function of degree and field size bounds challenge soundness; (3) the boundary cases are exact dichotomies: vanishing probability is 1 iff f vanishes at every challenge, and 0 iff it vanishes at none; and (4) below the field-size threshold the bound is strict in the strongest sense: nonzero f of total degree below q has vanishing probability below 1, so a passing challenge is never vacuous in that regime, while part (2) at d = q shows the threshold cannot be raised; and (5) vanishing is monotone under multiplication and the price adds: for nonzero f and g, the vanishing probability of f is at most that of f*g, which is at most (totalDegree f + totalDegree g)/q, so composing challenge polynomials costs exactly the sum of their degrees.",
+  "novelty": "Checked 2026-12-26, three gates. Bricks index (5348 bricks, generated 2026-12-25) full search for prEvent_eval_eq_zero returns no credited brick using the pinned VCVio Schwartz-Zippel probability lemmas; Schwartz-Zippel mentions in credited bricks are inside other MCA/proximity statements, none states the sampler probability frontier. Novelty index and GitHub fresh search in pq-theory for prEvent_eval_eq_zero total 0; nearest closed pieces are the Mathlib-only root-count frontier #1936 (degree-d polynomial at most d roots mod p, counting form, no sampler probability, no multivariate bound, no probability-one/zero dichotomy) and the Mathlib-only affine-zero dichotomy #3545 (attainment iff a slope is nonzero, single affine form). This submission is the pinned-sampler multivariate probability statement: bound for every finite variable type, sharpness at every d at most q by an explicit product polynomial, and the exact probability 1/0 boundary dichotomies plus the strict below-q threshold, none of which is stated in the pinned VCVio file (which proves only the two upper bounds).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1936",
+      "relationship": "Closed Mathlib-only Schwartz-Zippel root-count frontier (at most d roots mod p, product sharp). Counting form over a prime field; no pinned uniform sampler, no multivariate probability bound, no probability-one/zero dichotomy or strict threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3545",
+      "relationship": "Closed Mathlib-only affine-zero dichotomy: pinned bound attained iff a slope is nonzero for one affine form. This submission attains the bound at every degree d at most q in the sampler probability form and classifies the probability 1 and 0 boundaries for arbitrary multivariate f."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/Constructions/SampleableType/SchwartzZippel.lean",
+      "relationship": "Pinned VCVio source proving only the upper bounds prEvent_eval_eq_zero_le_div and prEvent_eval_eq_zero_univ_le_div. Sharpness, the boundary dichotomies and the strict below-q threshold are not stated there."
+    }
+  ],
+  "research_direction": "Summit T5: RS proximity/MCA challenge sampling, Schwartz-Zippel vanishing probability exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Pinned VCVio@27feb655 SchwartzZippel probability bound prEvent_eval_eq_zero_univ_le_div over the uniform sampler $ᵗ, plus SampleableType.prEvent_uniformSample counting and its probability-one/zero characterizations. Sharpness witness is the product over a d-element subset of F of (X 0 - C a), total degree exactly d via degreeOf_prod_eq and the totalDegree product bound, vanishing exactly on that subset. Three-gate dedup 2026-12-26: bricks prEvent_eval_eq_zero zero credited hits, GitHub pq-theory prEvent_eval_eq_zero total 0, nearest closed #1936/#3545 distinguished in prior_art. Milestone check: Wave-2 T5 MCA milestones are contested/merged and this is an ordinary T5 challenge-soundness rung piece, not a milestone claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-schwartz-zippel-challenge-exact-frontier.json",
+    "reproduce": "Assemble bundle imports (VCVio.OracleComp.Constructions.SampleableType.SchwartzZippel, Mathlib.Algebra.MvPolynomial.NoZeroDivisors, Mathlib.Tactic) + namespace wrapper + artifact source and run flock state/lean.lock lake env lean --trust=0 in the EthLib workspace; theorem Contribution.result, axioms propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide, no import line in source, no .eq_def or _private splitter in the printed proof term. Then pnp format both JSON files and pnp check the submission with OPEN_MATH_PROBLEM_DIR=tools/config-pq-theory (descriptor protocol 6e34c177) and verifier tools/pnp-theory."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF7BfAEcfFAF7414236231a2701Df8c192311900A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Target selection after milestone, credited-ledger, bricks and open/closed-PR deduplication, statement design, Lean proof and submission text by the contributor's agent (Muse Spark, Meta AI)."
+  },
+  "limitations": "Challenge-sampling soundness only: no Reed-Solomon proximity gap, MCA bound or list-decoding result is proved, and the bound is the classical Schwartz-Zippel price, not an improvement of it. Sharpness is exhibited in one variable (the bound itself is multivariate); equality classification for arbitrary multivariate f attaining totalDegree/q is not claimed. The probability-one dichotomy includes the zero polynomial and nonzero polynomials vanishing on the whole finite field, which is exactly why the strict conclusion needs total degree below q."
+}
